@@ -4,7 +4,8 @@ Welcome to the photon-os-installer wiki!
 How to build photon-os-installer on Photon 4 revision 1
 
 ```
-tdnf install git python3-devel build-essential python3-curses -y
+tdnf install -y python3 python3-setuptools python3-pyinstaller
+tdnf install -y git python3-devel python3-curses build-essential
 git clone https://github.com/dcasota/photon-os-installer.git
 cd photon-os-installer
 pyinstaller --onefile photon-installer.spec
@@ -22,4 +23,18 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'curses'
 [3403] Failed to execute script photon-installer
 root@ph4rev1
+```
+
+workaround: simply build first the original package and then the modified one.
+```
+cd /
+rm -r photon-os-installer
+git clone https://github.com/vmware/photon-os-installer.git
+cd photon-os-installer
+pyinstaller --onefile photon-installer.spec
+cd /
+rm -r photon-os-installer
+git clone https://github.com/dcasota/photon-os-installer.git
+cd photon-os-installer
+pyinstaller --onefile photon-installer.spec
 ```
